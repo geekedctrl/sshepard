@@ -4,6 +4,10 @@
 
 Shared SSH terminals. You and an AI agent type into the same shell on each host. A hidden worker keeps one shell per host open, and a local web page shows those shells.
 
+[![sshepard in 29 seconds: you type the password, the agent never sees it. Click for the video with sound](video.gif)](video.mp4)
+
+[Watch with sound](video.mp4)
+
 ![The agent asks to run rm, the user rejects it with a reason, and the folder stays](demo.gif)
 
 ## Install
