@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locked - sshepard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22 role=%22img%22 aria-label=%22sshepard%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23161617%22/%3E%3Cg fill=%22%23ececec%22%3E%3Ccircle cx=%2211%22 cy=%2212%22 r=%225%22/%3E%3Ccircle cx=%2217%22 cy=%2210%22 r=%225.5%22/%3E%3Ccircle cx=%2222.500%22 cy=%2213%22 r=%225%22/%3E%3Ccircle cx=%2223%22 cy=%2219%22 r=%224.500%22/%3E%3Ccircle cx=%2217%22 cy=%2221%22 r=%225.500%22/%3E%3Ccircle cx=%2210%22 cy=%2219.500%22 r=%225%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%226%22/%3E%3C/g%3E%3Cpath d=%22M11 12.500l4 3.500-4 3.500M17 20h5%22 fill=%22none%22 stroke=%22%23161617%22 stroke-width=%222.400%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--page:#141415;--card:#19191b;--raise:#232325;--side:#0f0f10;--line:#2a2a2d;--text:#ededed;--sec:#a1a1a6;--mut:#85858b}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--page);color:var(--text);font:14px/1.45 "Cascadia Mono",Consolas,monospace;display:grid;grid-template-columns:minmax(0,560px);place-content:center;padding:24px}
+main{width:100%;display:grid;gap:12px}
+svg{width:24px;height:24px;color:var(--mut);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:18px;font-weight:600;margin:12px 0 0}
+p{margin:0;color:var(--sec)}
+.box{display:flex;align-items:center;gap:12px;background:var(--side);border-radius:8px;padding:10px 12px;margin-top:8px}
+code{flex:1;min-width:0;white-space:pre-wrap;word-break:break-all;color:var(--text)}
+button{font:inherit;font-weight:600;color:var(--page);background:var(--text);border:0;border-radius:8px;height:32px;padding:0 12px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+button svg{width:16px;height:16px;stroke:var(--page)}
+button:focus-visible{outline:2px solid var(--text);outline-offset:1px}
+.small{font-size:12px;color:var(--mut);margin-top:4px}
+@media (max-width:720px){.box{flex-wrap:wrap}button{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0"/></svg>
+  <h1>This page is locked</h1>
+  <p>Open it from the terminal. The server opens your browser with a key that stays on this PC.</p>
+  <div class="box">
+    <code id="cmd">&amp; "{{SCRIPT}}" ui</code>
+    <button id="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy command</span></button>
+  </div>
+  <p class="small">The address stays localhost:8722. Nothing secret appears in it.</p>
+</main>
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var label = this.querySelector('span');
+  navigator.clipboard.writeText(document.getElementById('cmd').textContent).then(function () {
+    label.textContent = 'Copied';
+    setTimeout(function () { label.textContent = 'Copy command'; }, 1500);
+  });
+});
+</script>
+</body>
+</html>
