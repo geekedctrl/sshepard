@@ -39,7 +39,7 @@ function Get-Hosts($file) {
         Where-Object { $_ -match '^\s*Host\s+(.+)$' } | ForEach-Object { $Matches[1] -split '\s+' } |
         Where-Object { $_ -match '^[A-Za-z0-9][A-Za-z0-9._-]*$' } | Select-Object -Unique)
 }
-$hosts = Get-Hosts "$HOME\.ssh\config"
+$hosts = @(Get-Hosts "$HOME\.ssh\config")
 $dir = "$env:TEMP\obs-bridge"
 $utf8 = [Text.UTF8Encoding]::new($false)
 New-Item -ItemType Directory -Force $dir | Out-Null

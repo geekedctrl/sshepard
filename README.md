@@ -4,6 +4,8 @@
 
 Shared SSH terminals. You and an AI agent type into the same shell on each host. A hidden worker keeps one shell per host open, and a local web page shows those shells.
 
+![The agent asks to run rm, the user rejects it with a reason, and the folder stays](demo.gif)
+
 ## Install
 
 ```powershell
