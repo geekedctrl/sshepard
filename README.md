@@ -29,7 +29,7 @@ git clone https://github.com/geekedctrl/sshepard "$HOME\sshepard"
 .\bridge.ps1 ui
 ```
 
-The server opens your browser with a one-time link. The page then stores a key cookie on this PC. Use `-NoBrowser` to skip opening the browser, `-Port` to change the port (default 8722), and `-Tailnet` to let your own Tailscale devices in (see below).
+The server opens your browser with a one-time link. The page then stores a key cookie on this PC, and the key is saved (encrypted for your Windows user) in `~/.obs-bridge/ui.key`, so `http://localhost:8722` keeps working in that browser after restarts. Delete that file and restart to make a new key. Use `-NoBrowser` to skip opening the browser, `-Port` to change the port (default 8722), and `-Tailnet` to let your own Tailscale devices in (see below).
 
 To give an agent access, open the page and use "Copy agent prompt", then paste the prompt into the agent's chat.
 
@@ -81,7 +81,7 @@ Exit codes: the command's own code, or 3 (you must type something), 124 (timeout
 ## What it does not protect against
 
 - Approval catches mistakes only. It is not a security boundary.
-- A program running as you can change the key hash (`%TEMP%\obs-bridge\ui.keyhash`), the pipe and the strict files, so it can get past the key.
+- A program running as you can read the saved key (`~/.obs-bridge/ui.key`) and change the key hash (`%TEMP%\obs-bridge\ui.keyhash`), the pipe and the strict files, so it can get past the key.
 - A command can be written to get past the approval rules.
 - `-Tailnet` trusts a Tailscale header that a local program can fake.
 - Logs and session files in `%TEMP%\obs-bridge` can hold secrets, such as passwords or keys that appear in command output.

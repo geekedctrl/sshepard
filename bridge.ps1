@@ -482,8 +482,15 @@ PROMPT_COMMAND=__pc
 . "$PSScriptRoot\extras.ps1"
 . "$PSScriptRoot\addhost.ps1"
 $web = "$PSScriptRoot\web"
-# The key is kept in memory only; the page gets it through a one-time link (see Open-Page).
-$key = New-Hex
+# The key is saved (DPAPI, this Windows user only) so a browser that has it stays unlocked after restarts.
+# A new browser still gets it through a one-time link (see Open-Page).
+$keyFile = "$HOME\.obs-bridge\ui.key"
+$key = try { [Net.NetworkCredential]::new('', (ConvertTo-SecureString ([IO.File]::ReadAllText($keyFile).Trim()))).Password } catch {}
+if ("$key" -notmatch '^[0-9a-fA-F]{16,}$') {   # quoted: an empty try result would skip the block
+    $key = New-Hex
+    New-Item -ItemType Directory -Force (Split-Path $keyFile) | Out-Null
+    [IO.File]::WriteAllText($keyFile, (ConvertFrom-SecureString (ConvertTo-SecureString $key -AsPlainText -Force)), $utf8)
+}
 $tokens = @{}
 function Open-Page {
     $t = New-Hex
@@ -566,7 +573,7 @@ while ($true) {
             $t = $rq.QueryString['k']
             if ($t -and $tokens[$t] -and $tokens[$t] -gt (Get-Date)) {
                 $tokens.Remove($t)
-                $rs.Headers.Add('Set-Cookie', "obsk$Port=$key; HttpOnly; SameSite=Strict; Path=/")
+                $rs.Headers.Add('Set-Cookie', "obsk$Port=$key; HttpOnly; SameSite=Strict; Path=/; Max-Age=31536000")
                 $rs.StatusCode = 302; $rs.RedirectLocation = '/'
             } else { $rs.StatusCode = 401; $body = Get-Locked; $type = 'text/html' }
         }
